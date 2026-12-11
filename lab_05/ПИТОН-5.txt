@@ -1,54 +1,61 @@
-Министерство науки и высшего образования РФ Федеральное государственное бюджетное образовательное учреждение высшего образования «Омский государственный технический университет»
-Кафедра «Автоматизация и робототехника»
-Отчет по дисциплине «Программирование на языке Python» ЛАБОРАТОРНАЯ РАБОТА №5. «Объектно-ориентированное программирование (ООП) в приложении с оконным интерфейсом»
-Выполнил: студент группы УТС-251т Батвинкин Л.И. Проверил: доц. к.н. Ситников Д.В.
-Омск 2026
+**Министерство науки и высшего образования РФ**  
+Федеральное государственное бюджетное образовательное учреждение высшего образования  
+«Омский государственный технический университет»
 
+**Кафедра «Автоматизация и робототехника»**
 
-1. Цель работы
+**Дисциплина:** Программирование на языке Python
 
-Изучить основы объектно-ориентированного программирования в Python,
-включая классы, объекты, инкапсуляцию, наследование и полиморфизм, а
-также получить практические навыки разработки настольного приложения с
-графическим интерфейсом на библиотеке Tkinter.
+## ЛАБОРАТОРНАЯ РАБОТА №5
+### «Объектно-ориентированное программирование (ООП) в приложении с оконным интерфейсом»
 
-2. Индивидуальное задание
+**Выполнил:** студент группы УТС-251т Батвинкин Л.И.  
+**Проверил:** доц. к.н. Ситников Д.В.
 
-Вариант 3 — «Датчики».
+**Омск 2026**
 
-Разработать приложение для имитации работы датчиков. В программе
-необходимо реализовать:
+---
 
--   базовый класс Sensor, содержащий имя датчика, диапазон измерений и
-    метод read();
--   класс DistanceSensor для имитации показаний датчика расстояния;
--   класс TemperatureSensor для имитации показаний датчика температуры;
--   список датчиков в оконном интерфейсе (Listbox);
--   кнопку «Опрос» для получения нового показания;
--   отображение текущего, минимального и максимального значений;
--   график последних 50 показаний на элементе Canvas.
+## 1. Цель работы
 
-Показания датчиков должны имитироваться с использованием модуля random.
+Изучить основы объектно-ориентированного программирования в Python, включая классы, объекты, инкапсуляцию, наследование и полиморфизм, а также получить практические навыки разработки настольного приложения с графическим интерфейсом на библиотеке Tkinter.
 
-3. Проектирование программы
+---
 
-3.1. Общая структура
+## 2. Индивидуальное задание
 
-Программа состоит из трёх классов модели и класса графического
-интерфейса:
+**Вариант 3 — «Датчики».**
 
-1.  Sensor — базовый класс, содержащий общие свойства и методы датчика.
-2.  DistanceSensor — дочерний класс датчика расстояния.
-3.  TemperatureSensor — дочерний класс датчика температуры.
-4.  SensorApp — класс главного окна приложения, отвечающий за
-    взаимодействие с пользователем и отображение данных.
+Разработать приложение для имитации работы датчиков. В программе необходимо реализовать:
 
-Логика измерений отделена от графического интерфейса. Классы датчиков не
-используют библиотеку Tkinter, поэтому их можно проверять независимо от
-окна приложения.
+- базовый класс `Sensor`, содержащий имя датчика, диапазон измерений и метод `read()`;
+- класс `DistanceSensor` для имитации показаний датчика расстояния;
+- класс `TemperatureSensor` для имитации показаний датчика температуры;
+- список датчиков в оконном интерфейсе (`Listbox`);
+- кнопку «Опрос» для получения нового показания;
+- отображение текущего, минимального и максимального значений;
+- график последних 50 показаний на элементе `Canvas`.
 
-3.2. Диаграмма классов
+Показания датчиков должны имитироваться с использованием модуля `random`.
 
+---
+
+## 3. Проектирование программы
+
+### 3.1. Общая структура
+
+Программа состоит из трёх классов модели и класса графического интерфейса:
+
+1. `Sensor` — базовый класс, содержащий общие свойства и методы датчика.
+2. `DistanceSensor` — дочерний класс датчика расстояния.
+3. `TemperatureSensor` — дочерний класс датчика температуры.
+4. `SensorApp` — класс главного окна приложения, отвечающий за взаимодействие с пользователем и отображение данных.
+
+Логика измерений отделена от графического интерфейса. Классы датчиков не используют библиотеку Tkinter, поэтому их можно проверять независимо от окна приложения.
+
+### 3.2. Диаграмма классов
+
+```text
                         ┌──────────────────────────┐
                         │          Sensor          │
                         ├──────────────────────────┤
@@ -64,7 +71,7 @@
                         │ read()                   │
                         │ _save_reading(value)     │
                         │ reset_statistics()       │
-                        │ __str__()               │
+                        │ __str__()                │
                         └────────────┬─────────────┘
                                      │ наследование
                         ┌────────────┴─────────────┐
@@ -75,9 +82,8 @@
            │ read()                 │  │ read()                 │
            └────────────────────────┘  └────────────────────────┘
 
-
                         ┌──────────────────────────┐
-                        │         SensorApp         │
+                        │         SensorApp        │
                         ├──────────────────────────┤
                         │ sensors                  │
                         │ selected_sensor          │
@@ -91,576 +97,486 @@
                         │ _reset_sensor()          │
                         │ _add_log()               │
                         └──────────────────────────┘
+```
 
-3.3. Описание классов
+### 3.3. Описание классов
 
-Класс Sensor
+**Класс `Sensor`**  
+Базовый класс датчика. При создании объекта задаются его имя, минимальная и максимальная границы измерений, а также единица измерения. Для хранения текущего, минимального и максимального значений используются атрибуты `_value`, `_minimum` и `_maximum`. История измерений хранится в коллекции `deque` с ограничением в 50 элементов. Метод `_save_reading()` проверяет, входит ли полученное значение в допустимый диапазон, после чего сохраняет его и обновляет статистику. Свойства `value`, `minimum` и `maximum` предоставляют доступ к результатам измерений.
 
-Базовый класс датчика. При создании объекта задаются его имя,
-минимальная и максимальная границы измерений, а также единица измерения.
+**Класс `DistanceSensor`**  
+Наследуется от `Sensor`. Предназначен для имитации датчика расстояния. Диапазон измерений составляет от 0 до 10 метров. Метод `read()` генерирует случайное значение с помощью `random.uniform()` и передаёт его в метод сохранения показания базового класса.
 
-Для хранения текущего, минимального и максимального значений
-используются атрибуты _value, _minimum и _maximum. История измерений
-хранится в коллекции deque с ограничением в 50 элементов.
+**Класс `TemperatureSensor`**  
+Наследуется от `Sensor`. Предназначен для имитации датчика температуры. Диапазон измерений составляет от −20 до 100 °C. Метод `read()` также генерирует случайное значение и сохраняет результат.
 
-Метод _save_reading() проверяет, входит ли полученное значение в
-допустимый диапазон, после чего сохраняет его и обновляет статистику.
-Свойства value, minimum и maximum предоставляют доступ к результатам
-измерений.
+**Класс `SensorApp`**  
+Отвечает за создание главного окна, размещение виджетов и обработку действий пользователя. Класс хранит список датчиков и ссылку на выбранный датчик. После опроса обновляет показатели, график и журнал измерений.
 
-Класс DistanceSensor
+### 3.4. Реализация принципов ООП
 
-Наследуется от Sensor. Предназначен для имитации датчика расстояния.
-Диапазон измерений составляет от 0 до 10 метров. Метод read() генерирует
-случайное значение с помощью random.uniform() и передаёт его в метод
-сохранения показания базового класса.
+- **Инкапсуляция.** Внутренние значения датчика хранятся в атрибутах с префиксом `_`. Доступ к измеренным значениям организован через свойства `@property`. Метод `_save_reading()` проверяет диапазон измерений перед сохранением данных.
+- **Наследование.** Классы `DistanceSensor` и `TemperatureSensor` наследуются от `Sensor`. В их конструкторах вызывается `super().__init__()`, что позволяет использовать общую инициализацию базового класса.
+- **Полиморфизм.** Оба дочерних класса имеют метод `read()`, но каждый реализует получение показаний своего типа датчика. Интерфейс приложения может вызывать `read()` у выбранного объекта, не проверяя его конкретный класс.
+- **Метод `__str__()`.** В базовом классе реализован метод строкового представления датчика. Он используется для отображения датчиков в списке интерфейса.
 
-Класс TemperatureSensor
+---
 
-Наследуется от Sensor. Предназначен для имитации датчика температуры.
-Диапазон измерений составляет от −20 до 100 °C. Метод read() также
-генерирует случайное значение и сохраняет результат.
+## 4. Макет окна приложения и используемые виджеты
 
-Класс SensorApp
+Главное окно приложения разделено на две части. Слева находится список датчиков и кнопки управления. Справа расположены поля с результатами измерений, график и журнал событий.
 
-Отвечает за создание главного окна, размещение виджетов и обработку
-действий пользователя. Класс хранит список датчиков и ссылку на
-выбранный датчик. После опроса обновляет показатели, график и журнал
-измерений.
+### 4.1. Перечень виджетов
 
-3.4. Реализация принципов ООП
+| Виджет | Назначение |
+|---|---|
+| `tk.Tk` | Главное окно приложения |
+| `tk.Listbox` | Выбор датчика из списка |
+| `ttk.Button` | Запуск опроса и сброс статистики |
+| `ttk.Label` | Подписи и отображение показаний |
+| `tk.Canvas` | Построение графика последних измерений |
+| `tk.Text` | Журнал результатов опроса |
+| `ttk.LabelFrame` | Группировка элементов интерфейса |
+| `ttk.Separator` | Разделение элементов управления |
 
-Инкапсуляция. Внутренние значения датчика хранятся в атрибутах с
-префиксом _. Доступ к измеренным значениям организован через свойства
-@property. Метод _save_reading() проверяет диапазон измерений перед
-сохранением данных.
+### 4.2. Принцип работы интерфейса
 
-Наследование. Классы DistanceSensor и TemperatureSensor наследуются от
-Sensor. В их конструкторах вызывается super().__init__(), что позволяет
-использовать общую инициализацию базового класса.
+1. При запуске программы создаются датчик расстояния и датчик температуры.
+2. Названия датчиков отображаются в списке.
+3. Пользователь выбирает необходимый датчик.
+4. После нажатия кнопки «Опрос» вызывается метод `read()` выбранного датчика.
+5. Полученное значение сохраняется в истории измерений.
+6. На экране обновляются текущее, минимальное и максимальное значения.
+7. На графике отображаются последние измерения, но не более 50 точек.
+8. В журнал добавляется сообщение о выполненном опросе.
 
-Полиморфизм. Оба дочерних класса имеют метод read(), но каждый реализует
-получение показаний своего типа датчика. Интерфейс приложения может
-вызывать read() у выбранного объекта, не проверяя его конкретный класс.
+Кнопка «Сброс статистики» очищает историю и накопленные минимальное и максимальное значения выбранного датчика.
 
-Метод __str__(). В базовом классе реализован метод строкового
-представления датчика. Он используется для отображения датчиков в списке
-интерфейса.
+---
 
-4. Макет окна приложения и используемые виджеты
+## 5. Листинг программы
 
-Главное окно приложения разделено на две части. Слева находится список
-датчиков и кнопки управления. Справа расположены поля с результатами
-измерений, график и журнал событий.
+```python
+"""
+Лабораторная работа № 5
+Тема: Объектно-ориентированное программирование в приложении с оконным интерфейсом.
+Вариант 3: Датчики.
 
-4.1. Перечень виджетов
+Приложение имитирует опрос датчиков расстояния и температуры,
+показывает текущие, минимальные и максимальные значения,
+а также строит график последних 50 измерений.
+"""
 
-  Виджет           Назначение
-  ---------------- ----------------------------------------
-  tk.Tk            Главное окно приложения
-  tk.Listbox       Выбор датчика из списка
-  ttk.Button       Запуск опроса и сброс статистики
-  ttk.Label        Подписи и отображение показаний
-  tk.Canvas        Построение графика последних измерений
-  tk.Text          Журнал результатов опроса
-  ttk.LabelFrame   Группировка элементов интерфейса
-  ttk.Separator    Разделение элементов управления
-
-4.2. Принцип работы интерфейса
-
-1.  При запуске программы создаются датчик расстояния и датчик
-    температуры.
-2.  Названия датчиков отображаются в списке.
-3.  Пользователь выбирает необходимый датчик.
-4.  После нажатия кнопки «Опрос» вызывается метод read() выбранного
-    датчика.
-5.  Полученное значение сохраняется в истории измерений.
-6.  На экране обновляются текущее, минимальное и максимальное значения.
-7.  На графике отображаются последние измерения, но не более 50 точек.
-8.  В журнал добавляется сообщение о выполненном опросе.
-
-Кнопка «Сброс статистики» очищает историю и накопленные минимальное и
-максимальное значения выбранного датчика.
-
-5. Листинг программы
-
-Ниже приведён полный исходный код приложения.
-
-    """
-    Лабораторная работа № 5
-    Тема: Объектно-ориентированное программирование в приложении с оконным интерфейсом.
-    Вариант 3: Датчики.
-
-    Приложение имитирует опрос датчиков расстояния и температуры,
-    показывает текущие, минимальные и максимальные значения,
-    а также строит график последних 50 измерений.
-    """
-
-    import random
-    import tkinter as tk
-    from tkinter import ttk, messagebox
-    from collections import deque
+import random
+import tkinter as tk
+from tkinter import ttk, messagebox
+from collections import deque
 
 
-    class Sensor:
-        """Базовый класс датчика."""
+class Sensor:
+    """Базовый класс датчика."""
 
-        def __init__(self, name, min_range, max_range, unit):
-            self.name = name
-            self.min_range = float(min_range)
-            self.max_range = float(max_range)
-            self.unit = unit
-            self._value = None
-            self._minimum = None
-            self._maximum = None
-            self.history = deque(maxlen=50)
+    def __init__(self, name, min_range, max_range, unit):
+        self.name = name
+        self.min_range = float(min_range)
+        self.max_range = float(max_range)
+        self.unit = unit
+        self._value = None
+        self._minimum = None
+        self._maximum = None
+        self.history = deque(maxlen=50)
 
-        @property
-        def value(self):
-            """Текущее измеренное значение (только для чтения)."""
-            return self._value
+    @property
+    def value(self):
+        """Текущее измеренное значение (только для чтения)."""
+        return self._value
 
-        @property
-        def minimum(self):
-            """Минимальное измеренное значение."""
-            return self._minimum
+    @property
+    def minimum(self):
+        """Минимальное измеренное значение."""
+        return self._minimum
 
-        @property
-        def maximum(self):
-            """Максимальное измеренное значение."""
-            return self._maximum
+    @property
+    def maximum(self):
+        """Максимальное измеренное значение."""
+        return self._maximum
 
-        def read(self):
-            """Получение показания. Реализуется в классах-потомках."""
-            raise NotImplementedError("Метод read() должен быть переопределён")
+    def read(self):
+        """Получение показания. Реализуется в классах-потомках."""
+        raise NotImplementedError("Метод read() должен быть переопределён")
 
-        def _save_reading(self, value):
-            """Проверка и сохранение нового показания."""
-            value = float(value)
-            if not self.min_range <= value <= self.max_range:
-                raise ValueError(
-                    f"Показание должно быть в диапазоне "
-                    f"{self.min_range}...{self.max_range} {self.unit}"
-                )
+    def _save_reading(self, value):
+        """Проверка и сохранение нового показания."""
+        value = float(value)
+        if not self.min_range <= value <= self.max_range:
+            raise ValueError(
+                f"Показание должно быть в диапазоне "
+                f"{self.min_range}...{self.max_range} {self.unit}"
+            )
 
-            self._value = value
-            self.history.append(value)
-            self._minimum = value if self._minimum is None else min(self._minimum, value)
-            self._maximum = value if self._maximum is None else max(self._maximum, value)
-            return self._value
+        self._value = value
+        self.history.append(value)
+        self._minimum = value if self._minimum is None else min(self._minimum, value)
+        self._maximum = value if self._maximum is None else max(self._maximum, value)
+        return self._value
 
-        def reset_statistics(self):
-            """Сброс накопленной статистики."""
-            self._value = None
-            self._minimum = None
-            self._maximum = None
-            self.history.clear()
+    def reset_statistics(self):
+        """Сброс накопленной статистики."""
+        self._value = None
+        self._minimum = None
+        self._maximum = None
+        self.history.clear()
 
-        def __str__(self):
-            return f"{self.name} ({self.min_range}...{self.max_range} {self.unit})"
-
-
-    class DistanceSensor(Sensor):
-        """Датчик расстояния с имитацией измерений в метрах."""
-
-        def __init__(self, name="Датчик расстояния"):
-            super().__init__(name, 0.0, 10.0, "м")
-
-        def read(self):
-            # Имитация расстояния до объекта.
-            value = random.uniform(self.min_range, self.max_range)
-            return self._save_reading(value)
+    def __str__(self):
+        return f"{self.name} ({self.min_range}...{self.max_range} {self.unit})"
 
 
-    class TemperatureSensor(Sensor):
-        """Датчик температуры с имитацией измерений в градусах Цельсия."""
+class DistanceSensor(Sensor):
+    """Датчик расстояния с имитацией измерений в метрах."""
 
-        def __init__(self, name="Датчик температуры"):
-            super().__init__(name, -20.0, 100.0, "°C")
+    def __init__(self, name="Датчик расстояния"):
+        super().__init__(name, 0.0, 10.0, "м")
 
-        def read(self):
-            # Имитация температуры окружающей среды или оборудования.
-            value = random.uniform(self.min_range, self.max_range)
-            return self._save_reading(value)
+    def read(self):
+        # Имитация расстояния до объекта.
+        value = random.uniform(self.min_range, self.max_range)
+        return self._save_reading(value)
 
 
-    class SensorApp(tk.Tk):
-        """Главное окно приложения для опроса и отображения датчиков."""
+class TemperatureSensor(Sensor):
+    """Датчик температуры с имитацией измерений в градусах Цельсия."""
 
-        def __init__(self, sensors):
-            super().__init__()
-            self.title("Система мониторинга датчиков — вариант 3")
-            self.geometry("900x610")
-            self.minsize(820, 560)
+    def __init__(self, name="Датчик температуры"):
+        super().__init__(name, -20.0, 100.0, "°C")
 
-            self.sensors = sensors
+    def read(self):
+        # Имитация температуры окружающей среды или оборудования.
+        value = random.uniform(self.min_range, self.max_range)
+        return self._save_reading(value)
+
+
+class SensorApp(tk.Tk):
+    """Главное окно приложения для опроса и отображения датчиков."""
+
+    def __init__(self, sensors):
+        super().__init__()
+        self.title("Система мониторинга датчиков — вариант 3")
+        self.geometry("900x610")
+        self.minsize(820, 560)
+
+        self.sensors = sensors
+        self.selected_sensor = None
+        self.current_text = tk.StringVar(value="Выберите датчик")
+        self.minimum_text = tk.StringVar(value="—")
+        self.maximum_text = tk.StringVar(value="—")
+        self.status_text = tk.StringVar(value="Готово к работе")
+
+        self._build_widgets()
+        self._draw_graph()
+
+    def _build_widgets(self):
+        """Создание и размещение элементов интерфейса."""
+        self.columnconfigure(1, weight=1)
+        self.rowconfigure(0, weight=1)
+
+        left = ttk.LabelFrame(self, text="Список датчиков", padding=12)
+        left.grid(row=0, column=0, sticky="ns", padx=10, pady=10)
+
+        self.sensor_list = tk.Listbox(left, width=25, height=8, exportselection=False)
+        self.sensor_list.pack(fill="x", pady=(0, 10))
+
+        for sensor in self.sensors:
+            self.sensor_list.insert(tk.END, str(sensor))
+
+        self.sensor_list.bind("<<ListboxSelect>>", self._on_select)
+
+        ttk.Button(left, text="Опрос", command=self._poll_sensor).pack(fill="x", pady=4)
+        ttk.Button(left, text="Сброс статистики", command=self._reset_sensor).pack(
+            fill="x", pady=4
+        )
+
+        ttk.Separator(left).pack(fill="x", pady=10)
+        ttk.Label(left, text="Состояние:").pack(anchor="w")
+        ttk.Label(
+            left, textvariable=self.status_text, wraplength=190,
+            foreground="#245b8f"
+        ).pack(anchor="w", pady=4)
+
+        right = ttk.Frame(self, padding=10)
+        right.grid(row=0, column=1, sticky="nsew")
+        right.columnconfigure(0, weight=1)
+        right.rowconfigure(2, weight=1)
+
+        info = ttk.LabelFrame(right, text="Показания датчика", padding=12)
+        info.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        info.columnconfigure(1, weight=1)
+
+        ttk.Label(info, text="Текущее значение:").grid(row=0, column=0, sticky="w", padx=5, pady=5)
+        ttk.Label(info, textvariable=self.current_text, font=("Arial", 13, "bold")).grid(
+            row=0, column=1, sticky="w", padx=5, pady=5
+        )
+
+        ttk.Label(info, text="Минимальное значение:").grid(row=1, column=0, sticky="w", padx=5, pady=5)
+        ttk.Label(info, textvariable=self.minimum_text).grid(
+            row=1, column=1, sticky="w", padx=5, pady=5
+        )
+
+        ttk.Label(info, text="Максимальное значение:").grid(row=2, column=0, sticky="w", padx=5, pady=5)
+        ttk.Label(info, textvariable=self.maximum_text).grid(
+            row=2, column=1, sticky="w", padx=5, pady=5
+        )
+
+        graph_frame = ttk.LabelFrame(right, text="График последних 50 измерений", padding=8)
+        graph_frame.grid(row=2, column=0, sticky="nsew")
+        graph_frame.columnconfigure(0, weight=1)
+        graph_frame.rowconfigure(0, weight=1)
+
+        self.canvas = tk.Canvas(
+            graph_frame, width=620, height=330, bg="white",
+            highlightthickness=1, highlightbackground="#b8b8b8"
+        )
+        self.canvas.grid(row=0, column=0, sticky="nsew")
+
+        log_frame = ttk.LabelFrame(right, text="Журнал измерений", padding=6)
+        log_frame.grid(row=3, column=0, sticky="ew", pady=(10, 0))
+        self.log = tk.Text(log_frame, height=5, wrap="word", state="disabled")
+        self.log.pack(fill="both", expand=True)
+
+        self.sensor_list.selection_set(0)
+        self._on_select()
+
+    def _on_select(self, event=None):
+        """Обработка выбора датчика из списка."""
+        selection = self.sensor_list.curselection()
+        if not selection:
             self.selected_sensor = None
-            self.current_text = tk.StringVar(value="Выберите датчик")
-            self.minimum_text = tk.StringVar(value="—")
-            self.maximum_text = tk.StringVar(value="—")
-            self.status_text = tk.StringVar(value="Готово к работе")
+            return
 
-            self._build_widgets()
-            self._draw_graph()
+        self.selected_sensor = self.sensors[selection[0]]
+        self._update_values()
+        self._draw_graph()
+        self.status_text.set(f"Выбран: {self.selected_sensor.name}")
 
-        def _build_widgets(self):
-            """Создание и размещение элементов интерфейса."""
-            self.columnconfigure(1, weight=1)
-            self.rowconfigure(0, weight=1)
+    def _poll_sensor(self):
+        """Опрос выбранного датчика и обновление интерфейса."""
+        if self.selected_sensor is None:
+            messagebox.showwarning("Внимание", "Сначала выберите датчик.")
+            return
 
-            left = ttk.LabelFrame(self, text="Список датчиков", padding=12)
-            left.grid(row=0, column=0, sticky="ns", padx=10, pady=10)
-
-            self.sensor_list = tk.Listbox(left, width=25, height=8, exportselection=False)
-            self.sensor_list.pack(fill="x", pady=(0, 10))
-
-            for sensor in self.sensors:
-                self.sensor_list.insert(tk.END, str(sensor))
-
-            self.sensor_list.bind("<<ListboxSelect>>", self._on_select)
-
-            ttk.Button(left, text="Опрос", command=self._poll_sensor).pack(fill="x", pady=4)
-            ttk.Button(left, text="Сброс статистики", command=self._reset_sensor).pack(
-                fill="x", pady=4
-            )
-
-            ttk.Separator(left).pack(fill="x", pady=10)
-            ttk.Label(left, text="Состояние:").pack(anchor="w")
-            ttk.Label(
-                left, textvariable=self.status_text, wraplength=190,
-                foreground="#245b8f"
-            ).pack(anchor="w", pady=4)
-
-            right = ttk.Frame(self, padding=10)
-            right.grid(row=0, column=1, sticky="nsew")
-            right.columnconfigure(0, weight=1)
-            right.rowconfigure(2, weight=1)
-
-            info = ttk.LabelFrame(right, text="Показания датчика", padding=12)
-            info.grid(row=0, column=0, sticky="ew", pady=(0, 10))
-            info.columnconfigure(1, weight=1)
-
-            ttk.Label(info, text="Текущее значение:").grid(row=0, column=0, sticky="w", padx=5, pady=5)
-            ttk.Label(info, textvariable=self.current_text, font=("Arial", 13, "bold")).grid(
-                row=0, column=1, sticky="w", padx=5, pady=5
-            )
-
-            ttk.Label(info, text="Минимальное значение:").grid(row=1, column=0, sticky="w", padx=5, pady=5)
-            ttk.Label(info, textvariable=self.minimum_text).grid(
-                row=1, column=1, sticky="w", padx=5, pady=5
-            )
-
-            ttk.Label(info, text="Максимальное значение:").grid(row=2, column=0, sticky="w", padx=5, pady=5)
-            ttk.Label(info, textvariable=self.maximum_text).grid(
-                row=2, column=1, sticky="w", padx=5, pady=5
-            )
-
-            graph_frame = ttk.LabelFrame(right, text="График последних 50 измерений", padding=8)
-            graph_frame.grid(row=2, column=0, sticky="nsew")
-            graph_frame.columnconfigure(0, weight=1)
-            graph_frame.rowconfigure(0, weight=1)
-
-            self.canvas = tk.Canvas(
-                graph_frame, width=620, height=330, bg="white",
-                highlightthickness=1, highlightbackground="#b8b8b8"
-            )
-            self.canvas.grid(row=0, column=0, sticky="nsew")
-
-            log_frame = ttk.LabelFrame(right, text="Журнал измерений", padding=6)
-            log_frame.grid(row=3, column=0, sticky="ew", pady=(10, 0))
-            self.log = tk.Text(log_frame, height=5, wrap="word", state="disabled")
-            self.log.pack(fill="both", expand=True)
-
-            self.sensor_list.selection_set(0)
-            self._on_select()
-
-        def _on_select(self, event=None):
-            """Обработка выбора датчика из списка."""
-            selection = self.sensor_list.curselection()
-            if not selection:
-                self.selected_sensor = None
-                return
-
-            self.selected_sensor = self.sensors[selection[0]]
+        try:
+            value = self.selected_sensor.read()
             self._update_values()
             self._draw_graph()
-            self.status_text.set(f"Выбран: {self.selected_sensor.name}")
+            self._add_log(
+                f"{self.selected_sensor.name}: {value:.2f} "
+                f"{self.selected_sensor.unit}"
+            )
+            self.status_text.set("Опрос выполнен успешно")
+        except (ValueError, TypeError, NotImplementedError) as error:
+            messagebox.showerror("Ошибка опроса", str(error))
+            self.status_text.set("Ошибка при опросе")
 
-        def _poll_sensor(self):
-            """Опрос выбранного датчика и обновление интерфейса."""
-            if self.selected_sensor is None:
-                messagebox.showwarning("Внимание", "Сначала выберите датчик.")
-                return
+    def _update_values(self):
+        """Обновление текстовых показателей."""
+        sensor = self.selected_sensor
+        if sensor is None or sensor.value is None:
+            self.current_text.set("Нет данных")
+            self.minimum_text.set("—")
+            self.maximum_text.set("—")
+            return
 
-            try:
-                value = self.selected_sensor.read()
-                self._update_values()
-                self._draw_graph()
-                self._add_log(
-                    f"{self.selected_sensor.name}: {value:.2f} "
-                    f"{self.selected_sensor.unit}"
-                )
-                self.status_text.set("Опрос выполнен успешно")
-            except (ValueError, TypeError, NotImplementedError) as error:
-                messagebox.showerror("Ошибка опроса", str(error))
-                self.status_text.set("Ошибка при опросе")
+        unit = sensor.unit
+        self.current_text.set(f"{sensor.value:.2f} {unit}")
+        self.minimum_text.set(f"{sensor.minimum:.2f} {unit}")
+        self.maximum_text.set(f"{sensor.maximum:.2f} {unit}")
 
-        def _update_values(self):
-            """Обновление текстовых показателей."""
-            sensor = self.selected_sensor
-            if sensor is None or sensor.value is None:
-                self.current_text.set("Нет данных")
-                self.minimum_text.set("—")
-                self.maximum_text.set("—")
-                return
+    def _draw_graph(self):
+        """Построение графика истории измерений на Canvas."""
+        self.canvas.delete("all")
+        width = max(self.canvas.winfo_width(), 620)
+        height = max(self.canvas.winfo_height(), 330)
 
-            unit = sensor.unit
-            self.current_text.set(f"{sensor.value:.2f} {unit}")
-            self.minimum_text.set(f"{sensor.minimum:.2f} {unit}")
-            self.maximum_text.set(f"{sensor.maximum:.2f} {unit}")
+        left, right, top, bottom = 55, width - 20, 20, height - 40
+        self.canvas.create_line(left, top, left, bottom, fill="#555")
+        self.canvas.create_line(left, bottom, right, bottom, fill="#555")
+        self.canvas.create_text(12, top, text="Значение", anchor="nw", fill="#444")
+        self.canvas.create_text(right, bottom + 22, text="Номер измерения", anchor="se", fill="#444")
 
-        def _draw_graph(self):
-            """Построение графика истории измерений на Canvas."""
-            self.canvas.delete("all")
-            width = max(self.canvas.winfo_width(), 620)
-            height = max(self.canvas.winfo_height(), 330)
-
-            left, right, top, bottom = 55, width - 20, 20, height - 40
-            self.canvas.create_line(left, top, left, bottom, fill="#555")
-            self.canvas.create_line(left, bottom, right, bottom, fill="#555")
-            self.canvas.create_text(12, top, text="Значение", anchor="nw", fill="#444")
-            self.canvas.create_text(right, bottom + 22, text="Номер измерения", anchor="se", fill="#444")
-
-            sensor = self.selected_sensor
-            if sensor is None or not sensor.history:
-                self.canvas.create_text(
-                    (left + right) / 2, (top + bottom) / 2,
-                    text="Выполните опрос датчика, чтобы увидеть график",
-                    fill="#777"
-                )
-                return
-
-            values = list(sensor.history)
-            low = min(values)
-            high = max(values)
-            if high == low:
-                padding = max(abs(high) * 0.05, 1.0)
-                low -= padding
-                high += padding
-
-            self.canvas.create_text(left - 8, top, text=f"{high:.1f}", anchor="e", fill="#444")
-            self.canvas.create_text(left - 8, bottom, text=f"{low:.1f}", anchor="e", fill="#444")
-
-            # Горизонтальная сетка.
-            for i in range(1, 5):
-                y = top + (bottom - top) * i / 5
-                self.canvas.create_line(left, y, right, y, fill="#e5e5e5", dash=(2, 3))
-
-            points = []
-            for index, value in enumerate(values):
-                x = left if len(values) == 1 else left + index * (right - left) / (len(values) - 1)
-                y = bottom - (value - low) * (bottom - top) / (high - low)
-                points.extend((x, y))
-
-            if len(values) > 1:
-                self.canvas.create_line(*points, fill="#1769aa", width=2, smooth=True)
-
-            for index in range(0, len(points), 2):
-                x, y = points[index], points[index + 1]
-                self.canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#e87522", outline="")
-
+        sensor = self.selected_sensor
+        if sensor is None or not sensor.history:
             self.canvas.create_text(
-                right, top + 8,
-                text=f"Измерений: {len(values)}",
-                anchor="ne", fill="#444"
+                (left + right) / 2, (top + bottom) / 2,
+                text="Выполните опрос датчика, чтобы увидеть график",
+                fill="#777"
             )
+            return
 
-        def _reset_sensor(self):
-            """Сброс истории и статистики выбранного датчика."""
-            if self.selected_sensor is None:
-                messagebox.showwarning("Внимание", "Сначала выберите датчик.")
-                return
+        values = list(sensor.history)
+        low = min(values)
+        high = max(values)
+        if high == low:
+            padding = max(abs(high) * 0.05, 1.0)
+            low -= padding
+            high += padding
 
-            self.selected_sensor.reset_statistics()
-            self._update_values()
-            self._draw_graph()
-            self._add_log(f"Статистика датчика «{self.selected_sensor.name}» сброшена")
-            self.status_text.set("Статистика сброшена")
+        self.canvas.create_text(left - 8, top, text=f"{high:.1f}", anchor="e", fill="#444")
+        self.canvas.create_text(left - 8, bottom, text=f"{low:.1f}", anchor="e", fill="#444")
 
-        def _add_log(self, message):
-            """Добавление сообщения в журнал."""
-            self.log.configure(state="normal")
-            self.log.insert(tk.END, message + "\n")
-            self.log.see(tk.END)
-            self.log.configure(state="disabled")
+        # Горизонтальная сетка.
+        for i in range(1, 5):
+            y = top + (bottom - top) * i / 5
+            self.canvas.create_line(left, y, right, y, fill="#e5e5e5", dash=(2, 3))
+
+        points = []
+        for index, value in enumerate(values):
+            x = left if len(values) == 1 else left + index * (right - left) / (len(values) - 1)
+            y = bottom - (value - low) * (bottom - top) / (high - low)
+            points.extend((x, y))
+
+        if len(values) > 1:
+            self.canvas.create_line(*points, fill="#1769aa", width=2, smooth=True)
+
+        for index in range(0, len(points), 2):
+            x, y = points[index], points[index + 1]
+            self.canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#e87522", outline="")
+
+        self.canvas.create_text(
+            right, top + 8,
+            text=f"Измерений: {len(values)}",
+            anchor="ne", fill="#444"
+        )
+
+    def _reset_sensor(self):
+        """Сброс истории и статистики выбранного датчика."""
+        if self.selected_sensor is None:
+            messagebox.showwarning("Внимание", "Сначала выберите датчик.")
+            return
+
+        self.selected_sensor.reset_statistics()
+        self._update_values()
+        self._draw_graph()
+        self._add_log(f"Статистика датчика «{self.selected_sensor.name}» сброшена")
+        self.status_text.set("Статистика сброшена")
+
+    def _add_log(self, message):
+        """Добавление сообщения в журнал."""
+        self.log.configure(state="normal")
+        self.log.insert(tk.END, message + "\n")
+        self.log.see(tk.END)
+        self.log.configure(state="disabled")
 
 
-    def main():
-        """Создание датчиков и запуск приложения."""
-        sensors = [
-            DistanceSensor(),
-            TemperatureSensor()
-        ]
-        app = SensorApp(sensors)
-        app.mainloop()
+def main():
+    """Создание датчиков и запуск приложения."""
+    sensors = [
+        DistanceSensor(),
+        TemperatureSensor()
+    ]
+    app = SensorApp(sensors)
+    app.mainloop()
 
 
-    if __name__ == "__main__":
-        main()
+if __name__ == "__main__":
+    main()
+```
 
-6. Результаты работы программы
+---
 
-6.1. Проверка штатного режима
+## 6. Результаты работы программы
 
-После запуска приложения в списке отображаются два датчика: датчик
-расстояния и датчик температуры. При выборе датчика и нажатии кнопки
-«Опрос» программа генерирует новое значение в установленном диапазоне.
+### 6.1. Проверка штатного режима
 
-Полученное значение отображается в поле текущего показания. Минимальное
-и максимальное значения обновляются с учётом всех выполненных измерений.
+После запуска приложения в списке отображаются два датчика: датчик расстояния и датчик температуры. При выборе датчика и нажатии кнопки «Опрос» программа генерирует новое значение в установленном диапазоне. Полученное значение отображается в поле текущего показания. Минимальное и максимальное значения обновляются с учётом всех выполненных измерений.
 
-Место для снимка экрана 1. Главное окно программы после запуска.
+> **Место для снимка экрана 1.** Главное окно программы после запуска.
 
-[]
+### 6.2. Проверка графика измерений
 
-6.2. Проверка графика измерений
+После нескольких последовательных опросов на элементе Canvas появляется график. Каждая точка соответствует одному измерению. При накоплении более 50 показаний самые старые значения удаляются из истории.
 
-После нескольких последовательных опросов на элементе Canvas появляется
-график. Каждая точка соответствует одному измерению. При накоплении
-более 50 показаний самые старые значения удаляются из истории.
+> **Место для снимка экрана 2.** График измерений датчика после нескольких опросов.
 
-Место для снимка экрана 2. График измерений датчика после нескольких
-опросов.
+### 6.3. Проверка переключения датчиков
 
-[Вставить скриншот графика с показаниями]
+При выборе другого датчика интерфейс отображает его собственные текущие, минимальные и максимальные значения и историю измерений. Данные разных датчиков хранятся независимо друг от друга.
 
-6.3. Проверка переключения датчиков
+> **Место для снимка экрана 3.** Выбран датчик температуры или расстояния.
 
-При выборе другого датчика интерфейс отображает его собственные текущие,
-минимальные и максимальные значения и историю измерений. Данные разных
-датчиков хранятся независимо друг от друга.
+### 6.4. Проверка сброса статистики
 
-Место для снимка экрана 3. Выбран датчик температуры или расстояния.
+При нажатии кнопки «Сброс статистики» программа очищает историю измерений выбранного датчика. Текущее, минимальное и максимальное значения возвращаются к состоянию «нет данных». После следующего опроса статистика начинает накапливаться заново.
 
-[Вставить скриншот переключения датчика]
+> **Место для снимка экрана 4.** Окно после сброса статистики.
 
-6.4. Проверка сброса статистики
-
-При нажатии кнопки «Сброс статистики» программа очищает историю
-измерений выбранного датчика. Текущее, минимальное и максимальное
-значения возвращаются к состоянию «нет данных». После следующего опроса
-статистика начинает накапливаться заново.
-
-Место для снимка экрана 4. Окно после сброса статистики.
-
-[Вставить скриншот сброса статистики]
-
-6.5. Проверка граничных условий
+### 6.5. Проверка граничных условий
 
 В программе предусмотрены следующие проверки:
 
--   при попытке сохранить значение за пределами установленного диапазона
-    генерируется исключение ValueError;
--   если датчик не выбран, программа выводит предупреждение;
--   ошибки при опросе перехватываются конструкцией try/except, поэтому
-    приложение не должно аварийно завершаться из-за таких ошибок;
--   история измерений ограничена последними 50 значениями.
+- при попытке сохранить значение за пределами установленного диапазона генерируется исключение `ValueError`;
+- если датчик не выбран, программа выводит предупреждение;
+- ошибки при опросе перехватываются конструкцией `try/except`, поэтому приложение не должно аварийно завершаться из-за таких ошибок;
+- история измерений ограничена последними 50 значениями.
 
-7. Выводы
+---
 
-В ходе выполнения лабораторной работы было разработано оконное
-приложение на языке Python с использованием библиотеки Tkinter для
-имитации работы датчиков расстояния и температуры.
+## 7. Выводы
 
-В программе созданы базовый класс Sensor и два дочерних класса —
-DistanceSensor и TemperatureSensor. Реализованы наследование,
-инкапсуляция и полиморфизм. Для контроля доступа к измеренным значениям
-использованы свойства @property, а для отображения объектов — метод
-__str__().
+В ходе выполнения лабораторной работы было разработано оконное приложение на языке Python с использованием библиотеки Tkinter для имитации работы датчиков расстояния и температуры.
 
-Разработан графический интерфейс, позволяющий выбирать датчики,
-выполнять опрос, просматривать текущие, минимальные и максимальные
-значения, строить график последних 50 измерений и просматривать журнал
-событий.
+В программе созданы базовый класс `Sensor` и два дочерних класса — `DistanceSensor` и `TemperatureSensor`. Реализованы наследование, инкапсуляция и полиморфизм. Для контроля доступа к измеренным значениям использованы свойства `@property`, а для отображения объектов — метод `__str__()`.
 
-Таким образом, цель лабораторной работы достигнута: получены
-практические навыки объектно-ориентированного программирования и
-создания настольных приложений с графическим интерфейсом на Python.
+Разработан графический интерфейс, позволяющий выбирать датчики, выполнять опрос, просматривать текущие, минимальные и максимальные значения, строить график последних 50 измерений и просматривать журнал событий.
 
+Таким образом, цель лабораторной работы достигнута: получены практические навыки объектно-ориентированного программирования и создания настольных приложений с графическим интерфейсом на Python.
 
-8. Контрольные вопросы
+---
 
-1. Чем класс отличается от объекта (экземпляра)?
+## 8. Контрольные вопросы
 
-Класс — это описание структуры и поведения объектов. Объект — конкретный
-экземпляр класса, созданный на основе этого описания. Например, Sensor
-является классом, а созданный датчик расстояния — объектом.
+**1. Чем класс отличается от объекта (экземпляра)?**
 
-2. Для чего нужен параметр self и метод __init__?
+Класс — это описание структуры и поведения объектов. Объект — конкретный экземпляр класса, созданный на основе этого описания. Например, `Sensor` является классом, а созданный датчик расстояния — объектом.
 
-Параметр self указывает на текущий объект и позволяет обращаться к его
-атрибутам и методам. Метод __init__ вызывается при создании объекта и
-задаёт его начальное состояние.
+**2. Для чего нужен параметр `self` и метод `__init__`?**
 
-3. Что такое инкапсуляция? Как в Python реализуется контроль значений атрибутов?
+Параметр `self` указывает на текущий объект и позволяет обращаться к его атрибутам и методам. Метод `__init__` вызывается при создании объекта и задаёт его начальное состояние.
 
-Инкапсуляция — это объединение данных и методов работы с ними внутри
-класса, а также ограничение прямого доступа к внутреннему состоянию
-объекта. В Python применяются соглашения об именовании атрибутов с
-префиксами _ и __, а также свойства @property.
+**3. Что такое инкапсуляция? Как в Python реализуется контроль значений атрибутов?**
 
-4. Для чего используется декоратор @property?
+Инкапсуляция — это объединение данных и методов работы с ними внутри класса, а также ограничение прямого доступа к внутреннему состоянию объекта. В Python применяются соглашения об именовании атрибутов с префиксами `_` и `__`, а также свойства `@property`.
 
-Декоратор @property позволяет обращаться к методу как к обычному
-атрибуту. Он используется для контролируемого чтения и изменения данных
-объекта.
+**4. Для чего используется декоратор `@property`?**
 
-5. Что такое наследование? Для чего вызывается super()?
+Декоратор `@property` позволяет обращаться к методу как к обычному атрибуту. Он используется для контролируемого чтения и изменения данных объекта.
 
-Наследование позволяет создавать новые классы на основе существующих.
-Функция super() используется для обращения к методам родительского
-класса. В данной работе она применяется для вызова конструктора Sensor.
+**5. Что такое наследование? Для чего вызывается `super()`?**
 
-6. Что такое полиморфизм? Приведите пример из лабораторной работы.
+Наследование позволяет создавать новые классы на основе существующих. Функция `super()` используется для обращения к методам родительского класса. В данной работе она применяется для вызова конструктора `Sensor`.
 
-Полиморфизм — это возможность использовать единый интерфейс для объектов
-разных классов. В работе классы DistanceSensor и TemperatureSensor имеют
-метод read(), но генерируют разные виды измерений.
+**6. Что такое полиморфизм? Приведите пример из лабораторной работы.**
 
-7. Чем отличаются методы __str__ и __repr__?
+Полиморфизм — это возможность использовать единый интерфейс для объектов разных классов. В работе классы `DistanceSensor` и `TemperatureSensor` имеют метод `read()`, но генерируют разные виды измерений.
 
-Метод __str__ предназначен для удобного представления объекта
-пользователю. Метод __repr__ предназначен преимущественно для
-разработчика и отладки, обеспечивая более точное представление объекта.
+**7. Чем отличаются методы `__str__` и `__repr__`?**
 
-8. Почему логику модели следует отделять от кода интерфейса?
+Метод `__str__` предназначен для удобного представления объекта пользователю. Метод `__repr__` предназначен преимущественно для разработчика и отладки, обеспечивая более точное представление объекта.
 
-Разделение упрощает разработку, тестирование и изменение программы.
-Модель можно проверять независимо от графического интерфейса, а
-интерфейс может использовать разные модели через общий набор методов.
+**8. Почему логику модели следует отделять от кода интерфейса?**
 
-9. Что делает метод mainloop() и почему в обработчиках нельзя использовать time.sleep()?
+Разделение упрощает разработку, тестирование и изменение программы. Модель можно проверять независимо от графического интерфейса, а интерфейс может использовать разные модели через общий набор методов.
 
-Метод mainloop() запускает главный цикл обработки событий Tkinter.
-Использование time.sleep() в обработчике блокирует выполнение
-интерфейса, из-за чего окно перестаёт реагировать на действия
-пользователя.
+**9. Что делает метод `mainloop()` и почему в обработчиках нельзя использовать `time.sleep()`?**
 
-10. Как организовать периодическое обновление состояния в окне Tkinter?
+Метод `mainloop()` запускает главный цикл обработки событий Tkinter. Использование `time.sleep()` в обработчике блокирует выполнение интерфейса, из-за чего окно перестаёт реагировать на действия пользователя.
 
-Для периодического выполнения функций используется метод after(). Он
-планирует вызов функции через заданное количество миллисекунд и не
-блокирует главный цикл приложения.
+**10. Как организовать периодическое обновление состояния в окне Tkinter?**
 
-11. Чем различаются менеджеры размещения pack() и grid()?
+Для периодического выполнения функций используется метод `after()`. Он планирует вызов функции через заданное количество миллисекунд и не блокирует главный цикл приложения.
 
-pack() размещает элементы последовательно относительно сторон
-контейнера. grid() размещает элементы в виде таблицы, используя строки и
-столбцы.
+**11. Чем различаются менеджеры размещения `pack()` и `grid()`?**
 
-12. Для чего нужны переменные StringVar и DoubleVar?
+`pack()` размещает элементы последовательно относительно сторон контейнера. `grid()` размещает элементы в виде таблицы, используя строки и столбцы.
 
-StringVar используется для хранения строковых значений, связанных с
-виджетами Tkinter. DoubleVar используется для хранения числовых значений
-с плавающей точкой. При изменении таких переменных связанные элементы
-интерфейса могут автоматически обновляться.
+**12. Для чего нужны переменные `StringVar` и `DoubleVar`?**
+
+`StringVar` используется для хранения строковых значений, связанных с виджетами Tkinter. `DoubleVar` используется для хранения числовых значений с плавающей точкой. При изменении таких переменных связанные элементы инте
