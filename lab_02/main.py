@@ -1,3 +1,4 @@
+```python
 def evaluate_motor_speed(rpm_list, nominal=1500, tolerance=0.05):
     if not rpm_list:
         return 0.0
@@ -11,3 +12,4 @@ if __name__ == '__main__':
     test2 = [1300, 1600, 1400, 1650, 1350, 1550]
     print(f"Тест 1: {evaluate_motor_speed(test1):.1f}%")
     print(f"Тест 2: {evaluate_motor_speed(test2):.1f}%")
+```
